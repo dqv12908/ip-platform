@@ -32,6 +32,7 @@ model Campaign {
   updatedAt       DateTime @updatedAt
 
   commitments Commitment[]
+  posts       Post[]
 
   @@index([company])
   @@index([status])
@@ -51,6 +52,30 @@ model Commitment {
 
   @@index([investor])
   @@index([campaignId])
+}
+
+model Post {
+  id         Int      @id @default(autoincrement())
+  campaignId Int
+  campaign   Campaign @relation(fields: [campaignId], references: [id])
+  company    String
+  content    String
+  createdAt  DateTime @default(now())
+
+  @@index([campaignId])
+  @@index([company])
+  @@index([createdAt])
+}
+
+model Follow {
+  id        Int      @id @default(autoincrement())
+  follower  String
+  company   String
+  createdAt DateTime @default(now())
+
+  @@unique([follower, company])
+  @@index([follower])
+  @@index([company])
 }
 
 model IndexerState {

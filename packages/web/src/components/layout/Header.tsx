@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 
 const navLinks = [
   { href: '/', label: 'Explore' },
+  { href: '/feed', label: 'Feed' },
   { href: '/dashboard', label: 'Portfolio' },
 ]
 

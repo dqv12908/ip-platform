@@ -3,6 +3,8 @@ import { cors } from 'hono/cors'
 import { serve } from '@hono/node-server'
 import { campaigns } from './router/campaigns.js'
 import { participations } from './router/participations.js'
+import { posts } from './router/posts.js'
+import { follows } from './router/follows.js'
 import { health } from './router/health.js'
 import { startIndexer } from './indexer/listener.js'
 
@@ -14,6 +16,8 @@ app.use('/*', cors())
 // Routes
 app.route('/api/campaigns', campaigns)
 app.route('/api/participations', participations)
+app.route('/api/posts', posts)
+app.route('/api/follows', follows)
 app.route('/api/health', health)
 
 // Root

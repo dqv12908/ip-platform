@@ -7,8 +7,9 @@ import { campaignAbi } from '@/generated'
 import { StatusBadge } from '@/components/shared/StatusBadge'
 import { ProgressBar } from '@/components/shared/ProgressBar'
 import { TransactionButton } from '@/components/shared/TransactionButton'
+import { CompanyPostForm } from '@/components/feed/CompanyPostForm'
 import { formatRaise, formatDate, campaignProgress } from '@/lib/format'
-import type { ApiCampaign } from '@/lib/api'
+import type { ApiCampaign, ApiPost } from '@/lib/api'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001'
 
@@ -16,6 +17,7 @@ export default function CompanyCampaignPage({ params }: { params: Promise<{ id: 
   const { id } = use(params)
   const { address } = useAccount()
   const [campaign, setCampaign] = useState<ApiCampaign | null>(null)
+  const [posts, setPosts] = useState<ApiPost[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -25,6 +27,20 @@ export default function CompanyCampaignPage({ params }: { params: Promise<{ id: 
       .catch(() => setCampaign(null))
       .finally(() => setLoading(false))
   }, [id])
+
+  // Fetch campaign posts
+  useEffect(() => {
+    if (!campaign) return
+    fetch(`${API_URL}/api/posts?tab=global&limit=50`)
+      .then((r) => r.json())
+      .then((data) => {
+        const campaignPosts = (data.items ?? []).filter(
+          (p: ApiPost) => p.campaignId === campaign.id,
+        )
+        setPosts(campaignPosts)
+      })
+      .catch(() => {})
+  }, [campaign])
 
   const contractAddress = campaign?.contractAddress as `0x${string}` | undefined
 
@@ -140,6 +156,32 @@ export default function CompanyCampaignPage({ params }: { params: Promise<{ id: 
             </svg>
             Funds withdrawn successfully.
           </div>
+        </div>
+      )}
+
+      {/* Updates section */}
+      {isCompany && (
+        <div className="mt-8">
+          <p className="label-caps mb-4">Updates</p>
+          <CompanyPostForm
+            campaignId={campaign.id}
+            company={address!}
+            onPosted={(post) => setPosts((prev) => [post, ...prev])}
+          />
+          {posts.length > 0 && (
+            <div className="mt-4 space-y-3">
+              {posts.map((post) => (
+                <div key={post.id} className="panel p-4">
+                  <p className="whitespace-pre-wrap text-sm leading-relaxed text-text-primary">
+                    {post.content}
+                  </p>
+                  <p className="mt-2 text-xs text-text-muted">
+                    {new Date(post.createdAt).toLocaleString()}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

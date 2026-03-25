@@ -46,3 +46,50 @@ export interface ApiCommitment {
   createdAt: string
   campaign?: Partial<ApiCampaign>
 }
+
+export interface ApiPost {
+  id: number
+  campaignId: number
+  company: string
+  content: string
+  createdAt: string
+  campaign?: {
+    id: number
+    onChainId: number
+    name: string
+    symbol: string
+    company: string
+    imageUrl: string | null
+    status: string
+  }
+}
+
+export interface ApiFollow {
+  id: number
+  follower: string
+  company: string
+  createdAt: string
+}
+
+export async function postApi<T>(path: string, body: unknown): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: `API error: ${res.status}` }))
+    throw new Error(err.error ?? `API error: ${res.status}`)
+  }
+  return res.json()
+}
+
+export async function deleteApi<T>(path: string, body: unknown): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`, {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) throw new Error(`API error: ${res.status}`)
+  return res.json()
+}
