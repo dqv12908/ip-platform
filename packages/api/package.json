@@ -1,0 +1,32 @@
+{
+  "name": "@ipplatform/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "lint": "eslint src/",
+    "db:migrate": "prisma migrate dev",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "@hono/node-server": "^1.13.0",
+    "@prisma/client": "^6.1.0",
+    "viem": "^2.21.0",
+    "zod": "^3.24.0",
+    "@ipplatform/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@ipplatform/tsconfig": "workspace:*",
+    "prisma": "^6.1.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.10.0"
+  }
+}
