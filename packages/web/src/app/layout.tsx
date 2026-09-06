@@ -18,8 +18,8 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'IP Launchpad — Tokenized Intellectual Property',
-  description: 'The institutional-grade platform for tokenized IP fundraising on Ethereum',
+  title: 'IP Foundation — Mã hoá tài sản trí tuệ',
+  description: 'Nền tảng mã hoá tài sản trí tuệ và gọi vốn cho các dự án đổi mới sáng tạo.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
